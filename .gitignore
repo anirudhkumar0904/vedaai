@@ -1,5 +1,8 @@
 node_modules
 .next
-.env
-.env.local
+.vercel
 *.tsbuildinfo
+
+# Every environment file stays local, except the checked-in template.
+.env*
+!.env.example

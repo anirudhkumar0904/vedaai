@@ -1,0 +1,11 @@
+# Local secrets and provider overrides must never reach the deployment — the
+# real values are set as Environment Variables in the Vercel project instead.
+# Without this, a local .env is uploaded with the source and its AI_PROVIDER
+# would quietly win over whatever the project is configured to use.
+.env
+.env.local
+.env.*.local
+
+node_modules
+.next
+.git

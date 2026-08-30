@@ -2,7 +2,9 @@ import { NextResponse } from 'next/server';
 import { callModel, type ImageInput } from '@/lib/ai';
 import type { Question } from '@/lib/types';
 
-export const maxDuration = 120;
+// Vercel caps this at 60s on Hobby and rejects the deployment outright if
+// it is higher. On Pro (300s) it can safely go back up for long papers.
+export const maxDuration = 60;
 export const runtime = 'nodejs';
 
 const SYSTEM = `You transcribe printed examination papers into a structured list of questions.

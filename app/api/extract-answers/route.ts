@@ -2,7 +2,9 @@ import { NextResponse } from 'next/server';
 import { BOX_FORMAT, callModel, toRegion, type ImageInput } from '@/lib/ai';
 import type { AnswerBlock, Question, Region } from '@/lib/types';
 
-export const maxDuration = 180;
+// Vercel caps this at 60s on Hobby and rejects the deployment outright if
+// it is higher. On Pro (300s) it can safely go back up for long papers.
+export const maxDuration = 60;
 export const runtime = 'nodejs';
 
 const SYSTEM = `You read a scanned handwritten answer sheet and locate each answer on the page.

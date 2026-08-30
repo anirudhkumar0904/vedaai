@@ -2,7 +2,9 @@ import { NextResponse } from 'next/server';
 import { callModel } from '@/lib/ai';
 import type { AnswerBlock, Grade, Question } from '@/lib/types';
 
-export const maxDuration = 120;
+// Vercel caps this at 60s on Hobby and rejects the deployment outright if
+// it is higher. On Pro (300s) it can safely go back up for long papers.
+export const maxDuration = 60;
 export const runtime = 'nodejs';
 
 const SYSTEM = `You mark a student's exam script. You see the question and the transcribed answer only.
